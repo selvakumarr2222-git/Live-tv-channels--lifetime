@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Deep obsidian cinema background -->
+    <path
+        android:fillColor="#0B1018"
+        android:pathData="M0,0h320v180h-320z" />
+    <!-- Subtle diagonal accent stripe -->
+    <path
+        android:fillColor="#132238"
+        android:pathData="M0,180L195,0h125v180z" />
+    <!-- Broadcast arc accents -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2200E5FF"
+        android:strokeWidth="3"
+        android:pathData="M240,35 A75,75 0 0,1 240,145" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#33FF3D57"
+        android:strokeWidth="3"
+        android:pathData="M262,18 A98,98 0 0,1 262,162" />
+    <!-- Live TV frame emblem -->
+    <path
+        android:fillColor="#162133"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="4"
+        android:pathData="M42,52 h76 a10,10 0 0 1 10,10 v50 a10,10 0 0 1 -10,10 h-76 a10,10 0 0 1 -10,-10 v-50 a10,10 0 0 1 10,-10 z" />
+    <!-- Play triangle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M68,68 L98,87 L68,106 Z" />
+    <!-- Live red dot badge -->
+    <path
+        android:fillColor="#FF3D57"
+        android:pathData="M114,66 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+    <!-- Minimalist bar motif representing LIVE NEWS -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M150,66 h118 v12 h-118 z" />
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M150,88 h92 v8 h-92 z" />
+    <path
+        android:fillColor="#FF3D57"
+        android:pathData="M150,106 h44 v10 h-44 z" />
+</vector>

@@ -1,0 +1,27 @@
+{
+  "channels": [
+    {
+      "id": "polimer-news-extra",
+      "name": "Polimer News (Direct HLS Example)",
+      "shortName": "PLM",
+      "language": "Tamil",
+      "category": "News",
+      "type": "hls",
+      "streamUrl": "https://example.com/replace-with-official-free-to-air-stream.m3u8",
+      "color": "#E53935",
+      "description": "Replace with an authorized free-to-air .m3u8 stream URL"
+    },
+    {
+      "id": "sample-yt-channel",
+      "name": "Sample Official YouTube Live",
+      "shortName": "YTV",
+      "language": "English",
+      "category": "News",
+      "type": "youtube",
+      "youtubeChannelId": "UC_gUM8rL-Lrg6O3adPW9K1g",
+      "youtubeHandle": "@WION",
+      "color": "#E65100",
+      "description": "Uses official UC... channel ID for live_stream embed"
+    }
+  ]
+}

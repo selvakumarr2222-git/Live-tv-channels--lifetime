@@ -1,0 +1,7 @@
+#EXTM3U
+# Replace URLs with authorized free-to-air HLS (.m3u8) or official YouTube channel /live URLs.
+# In the app: Settings -> GitHub Free Channels -> paste the raw URL to this file.
+#EXTINF:-1 tvg-language="Tamil" group-title="News",Sample Tamil Live HLS
+https://example.com/replace-with-official-stream.m3u8
+#EXTINF:-1 tvg-language="English" group-title="News",WION Live (YouTube)
+https://www.youtube.com/channel/UC_gUM8rL-Lrg6O3adPW9K1g/live
