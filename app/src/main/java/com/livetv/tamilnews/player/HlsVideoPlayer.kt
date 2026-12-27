@@ -91,6 +91,11 @@ fun HlsVideoPlayer(
             }
 
             override fun onPlayerError(error: PlaybackException) {
+                if (error.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW) {
+                    exoPlayer.seekToDefaultPosition()
+                    exoPlayer.prepare()
+                    return
+                }
                 currentOnStatusChanged(
                     PlaybackStatus.Error(
                         code = error.errorCodeName,

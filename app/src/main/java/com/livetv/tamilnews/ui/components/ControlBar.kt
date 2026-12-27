@@ -64,7 +64,6 @@ import androidx.compose.ui.unit.sp
 import com.livetv.tamilnews.model.AspectMode
 import com.livetv.tamilnews.model.Channel
 import com.livetv.tamilnews.model.PlaybackStatus
-import com.livetv.tamilnews.model.SourceType
 import com.livetv.tamilnews.ui.theme.TvColors
 import com.livetv.tamilnews.ui.theme.tvFocusRing
 
@@ -291,7 +290,9 @@ fun ControlBarOverlay(
                         }
                     )
                 }
-                if (channel?.sourceType == SourceType.YOUTUBE) {
+                if (channel != null &&
+                    (channel.youtubeChannelId.isNotBlank() || channel.youtubeHandle.isNotBlank())
+                ) {
                     ControlButton(
                         icon = Icons.AutoMirrored.Rounded.OpenInNew,
                         label = "YouTube",

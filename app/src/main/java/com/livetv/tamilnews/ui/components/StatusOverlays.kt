@@ -322,6 +322,7 @@ fun HudFeedbackPill(
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun PlaybackStateOverlay(
     status: PlaybackStatus,
@@ -442,9 +443,9 @@ fun PlaybackStateOverlay(
                         lineHeight = 20.sp
                     )
                     Spacer(Modifier.height(4.dp))
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                    androidx.compose.foundation.layout.FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         RecoveryActionButton(
                             label = "Retry",
@@ -454,7 +455,9 @@ fun PlaybackStateOverlay(
                             reduceMotion = reduceMotion,
                             onClick = onRetry
                         )
-                        if (channel?.sourceType == SourceType.YOUTUBE) {
+                        if (channel != null &&
+                            (channel.youtubeChannelId.isNotBlank() || channel.youtubeHandle.isNotBlank())
+                        ) {
                             RecoveryActionButton(
                                 label = "YouTube",
                                 icon = Icons.AutoMirrored.Rounded.OpenInNew,
@@ -519,7 +522,14 @@ private fun RecoveryActionButton(
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Icon(imageVector = icon, contentDescription = null, tint = fg, modifier = Modifier.size(18.dp))
-        Text(text = label, color = fg, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        Text(
+            text = label,
+            color = fg,
+            fontWeight = FontWeight.Bold,
+            fontSize = 14.sp,
+            maxLines = 1,
+            softWrap = false
+        )
     }
 }
 

@@ -98,7 +98,8 @@ fun YouTubeLivePlayer(
         }
     }
 
-    LaunchedEffect(safeChannelId, reloadToken) {
+    LaunchedEffect(webViewRef, safeChannelId, reloadToken) {
+        val webView = webViewRef ?: return@LaunchedEffect
         if (safeChannelId.isBlank()) {
             currentOnStatusChanged(
                 PlaybackStatus.Error(
@@ -111,8 +112,8 @@ fun YouTubeLivePlayer(
         }
         bridgeReady = false
         currentOnStatusChanged(PlaybackStatus.Buffering)
-        webViewRef?.loadDataWithBaseURL(
-            EMBED_BASE_ORIGIN,
+        webView.loadDataWithBaseURL(
+            "$EMBED_BASE_ORIGIN/",
             buildYouTubeEmbedHtml(
                 channelId = safeChannelId,
                 startMuted = currentIsMuted,
@@ -210,20 +211,6 @@ fun YouTubeLivePlayer(
 
                 addJavascriptInterface(bridge, "AndroidBridge")
                 webViewRef = this
-
-                if (safeChannelId.isNotBlank()) {
-                    loadDataWithBaseURL(
-                        EMBED_BASE_ORIGIN,
-                        buildYouTubeEmbedHtml(
-                            channelId = safeChannelId,
-                            startMuted = currentIsMuted,
-                            fillScale = aspectMode == AspectMode.FILL
-                        ),
-                        "text/html",
-                        "UTF-8",
-                        null
-                    )
-                }
             }
         }
     )
@@ -232,8 +219,8 @@ fun YouTubeLivePlayer(
 private fun mapYouTubeError(code: Int): PlaybackStatus.Error = when (code) {
     101, 150 -> PlaybackStatus.Error(
         code = "YT_$code",
-        title = "Embedding Disabled",
-        message = "This broadcaster does not allow playback inside external apps. You can watch it directly on YouTube.",
+        title = "Playback Unavailable in Embed",
+        message = "YouTube refused embedded playback for this live stream (code $code). You can watch it directly on YouTube.",
         isEmbedRestricted = true
     )
     153 -> PlaybackStatus.Error(
